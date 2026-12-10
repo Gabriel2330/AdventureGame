@@ -7,18 +7,18 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
 | AGB-FR-001 | VERIFIED | L01 — `Room.Connect`, `RoomTests` y `RoomConnectionTests` aprobadas. M3 recorrió ambas conexiones en los dos sentidos. L02 — `Room.Connect` y pruebas heredadas de topología y conexiones. S1–S3 recorrieron las tres salas. L04 — Room y sus conexiones permanecen intactos. Las pruebas heredadas y M3 verificaron el mapa. | Tres salas conectadas. |
-| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. L03 — `ShowRoom` conservó la vista en Gallery y ocultó descripción, salidas y objetos en Archive (D1, inspección directa). Queda la iluminación activa. L04 — `LookCommand.Execute` delega en `ShowRoom`. M1, M3 y M8 verificaron la vista normal y la ocultación en oscuridad. Queda la iluminación activa. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
+| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. L03 — `ShowRoom` conservó la vista en Gallery y ocultó descripción, salidas y objetos en Archive (D1, inspección directa). Queda la iluminación activa. L04 — `LookCommand.Execute` delega en `ShowRoom`. M1, M3 y M8 verificaron la vista normal y la ocultación en oscuridad. Queda la iluminación activa. L05 — `ShowRoom(Player)` y los comandos GO y LOOK enseñaron la descripción y Brass Token con luz de una lámpara cargada o en el suelo (L05 M2–M4). Queda la cobertura de los contenidos de lecciones posteriores. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
 | AGB-FR-003 | PARTIAL | L01 — `Program.Main`, `Player.TryMove` y `PlayerTests` aprobadas. M3 completó el recorrido de ida y vuelta. L02 — `TryMove` y `GO` pasaron la regresión heredada. S3 navegó de Archive a Gallery y de vuelta. L03 — `TryMove` registró la dirección recíproca en cada movimiento exitoso (E2); D1 verificó el regreso. Quedan las puertas cerradas. L04 — `GoCommand.Execute` delega en `TryMove`. M1 y M3 verificaron movimiento exitoso y retirada. Queda el bloqueo por puertas. | Movimiento por salidas verificadas. Queda el bloqueo por puertas cerradas. |
 | AGB-FR-004 | PARTIAL | L01 — `Player.TryMove` y `PlayerTests` aprobadas. M4 y M5 mostraron el rechazo y conservaron Entrance. L02 — `PlayerTests` verificó salidas ausentes y direcciones rechazadas. S4 y la regresión manual confirmaron que el jugador permanece en Entrance. L03 — Las pruebas de estado y E2 verificaron que el fallo preserva ubicación y retorno. D2 verificó la precedencia del Grue y la regresión iluminada mostró errores normales. Quedan los demás bloqueos. L04 — M2 conservó los mensajes de salida ausente y dirección desconocida y la ubicación en Entrance. Quedan los demás bloqueos. | Verificadas la salida ausente y la dirección desconocida. Quedan los demás bloqueos del GDD. |
-| AGB-FR-005 | PARTIAL | L03 — `Room.IsLit` y `ShowRoom`. D1 ocultó el contenido original. La inspección directa de `ShowRoom` comprobó que el token y el enlace se preservan. Queda la iluminación con lámpara. L04 — `ShowRoom` y `IsLit` siguen ocultando la descripción, las salidas y Brass Token en M8. Queda la iluminación activa. |  |
-| AGB-FR-006 | PARTIAL | L03 — `ReturnDirection`, la fase de peligro, `GrueCommandTests` y D1–D6 verificaron el peligro por intento, el orden de las fases y las excepciones en oscuridad. Quedan las reglas de lámpara y pérdida de luz. L04 — Program conserva una sola comprobación del Grue tras la sintaxis. M3–M7 y `GrueCommandTests` verificaron el orden y las excepciones. Quedan las reglas de lámpara. |  |
-| AGB-FR-007 |  |  |  |
-| AGB-FR-008 | VERIFIED | L02 — `Room.Items`, `PlaceItem` y `ShowRoom`. `ItemTests` verificó varias referencias y el rechazo de duplicados. S1 mostró cero objetos en Entrance y dos en Gallery. L04 — Las colecciones de Room permanecen intactas. M1 y `ItemTests` verificaron el contenido de Gallery y la identidad. |  |
-| AGB-FR-009 | VERIFIED | L02 — `Player.TryTake` y `TAKE`. `TakeTests` verificó transferencias y rechazos. S2 retiró los objetos de sus salas de origen. L04 — `TakeCommand.Execute` delega en `TryTake`. `CommandDispatchTests` verificó la instancia original y M1 mostró la recogida. |  |
-| AGB-FR-010 | VERIFIED | L02 — `Player.Inventory` y `ShowInventory`. `TakeTests` verificó varias referencias. S1 mostró inventario vacío y S2 mostró los objetos en orden de recogida. L04 — `InventoryCommand.Execute` delega en `ShowInventory`. M1 y la regresión iluminada mostraron el inventario y sus descripciones. |  |
-| AGB-FR-011 | VERIFIED | L02 — `Player.TryDrop`, `Room.PlaceItem` y `DROP`. `TakeTests` y S3 verificaron que Old Coin quedó en la sala actual y pudo recogerse de nuevo. L04 — `DropCommand.Execute` delega en `TryDrop`. M1 y E1 verificaron el depósito en la sala actual. |  |
-| AGB-FR-012 |  |  |  |
-| AGB-FR-013 |  |  |  |
+| AGB-FR-005 | VERIFIED | L03 — `Room.IsLit` y `ShowRoom`. D1 ocultó el contenido original. La inspección directa de `ShowRoom` comprobó que el token y el enlace se preservan. Queda la iluminación con lámpara. L04 — `ShowRoom` y `IsLit` siguen ocultando la descripción, las salidas y Brass Token en M8. Queda la iluminación activa. L05 — `HasLight` y `ShowRoom(Player)`. M2–M4 y las pruebas de luz confirmaron visibilidad con luz local y ocultación en Archive sin luz, incluso con una lámpara activa en Gallery. |  |
+| AGB-FR-006 | VERIFIED | L03 — `ReturnDirection`, la fase de peligro, `GrueCommandTests` y D1–D6 verificaron el peligro por intento, el orden de las fases y las excepciones en oscuridad. Quedan las reglas de lámpara y pérdida de luz. L04 — Program conserva una sola comprobación del Grue tras la sintaxis. M3–M7 y `GrueCommandTests` verificaron el orden y las excepciones. Quedan las reglas de lámpara. L05 — La comprobación central usa la iluminación al iniciar la acción. M3 y M6–M10 confirmaron reactivación, precedencia frente a fallos normales, retirada y rechazo sintáctico seguro. LOOK tras apagar la lámpara fue fatal. |  |
+| AGB-FR-007 | VERIFIED | L05 — `Lamp.Toggle`, `Player.FindItem` y `UseCommand`. M1–M4 comprobaron posesión, encendido y apagado, luz tras DROP, recuperación e inspección mediante LOOK explícito. |  |
+| AGB-FR-008 | VERIFIED | L02 — `Room.Items`, `PlaceItem` y `ShowRoom`. `ItemTests` verificó varias referencias y el rechazo de duplicados. S1 mostró cero objetos en Entrance y dos en Gallery. L04 — Las colecciones de Room permanecen intactas. M1 y `ItemTests` verificaron el contenido de Gallery y la identidad. L05 — M1 mostró Old Coin, Copper Ring y una única Lamp en Gallery. Archive conservó Brass Token y mostró Lamp tras DROP en M4. |  |
+| AGB-FR-009 | VERIFIED | L02 — `Player.TryTake` y `TAKE`. `TakeTests` verificó transferencias y rechazos. S2 retiró los objetos de sus salas de origen. L04 — `TakeCommand.Execute` delega en `TryTake`. `CommandDispatchTests` verificó la instancia original y M1 mostró la recogida. L05 — `TryTake` heredado. M1 y M4 verificaron la recogida de Lamp de Gallery y su recuperación en Archive. `LampTests` verificó la referencia. |  |
+| AGB-FR-010 | VERIFIED | L02 — `Player.Inventory` y `ShowInventory`. `TakeTests` verificó varias referencias. S1 mostró inventario vacío y S2 mostró los objetos en orden de recogida. L04 — `InventoryCommand.Execute` delega en `ShowInventory`. M1 y la regresión iluminada mostraron el inventario y sus descripciones. L05 — M4, M5 y M11 mostraron los objetos portados y sus descripciones con INVENTORY. |  |
+| AGB-FR-011 | VERIFIED | L02 — `Player.TryDrop`, `Room.PlaceItem` y `DROP`. `TakeTests` y S3 verificaron que Old Coin quedó en la sala actual y pudo recogerse de nuevo. L04 — `DropCommand.Execute` delega en `TryDrop`. M1 y E1 verificaron el depósito en la sala actual. L05 — `TryDrop` heredado. M4 y M11 verificaron que Lamp y Copper Ring se quedan en la sala actual y que el depósito no altera el interruptor. |  |
+| AGB-FR-012 | PARTIAL | L05 — `UseCommand` permite usar la Lamp portada. M1 y M4 confirmaron rechazo normal si no se porta. Quedan los demás objetos usables. |  |
+| AGB-FR-013 | PARTIAL | L05 — USE cambia la luz de Lamp y rechaza Old Coin cuando se llega a la operación normal (M1, M5). Quedan los efectos de Potion y Weapon. |  |
 | AGB-FR-014 |  |  |  |
 | AGB-FR-015 |  |  |  |
 | AGB-FR-016 |  |  |  |
@@ -31,17 +31,17 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | AGB-FR-023 |  |  |  |
 | AGB-FR-024 | PARTIAL | L03 — `GrueCommandTests` y D2–D4 verificaron que la derrota termina la sesión antes de ejecutar el comando. Quedan el estado de salud general y las otras causas de derrota. L04 — La derrota en M4–M6 terminó la sesión sin ejecutar la operación normal. Quedan las demás causas de derrota. |  |
 | AGB-FR-025 | VERIFIED | L03 — `QUIT` cerró voluntariamente desde Archive en D6. EOF siguió la misma ruta. L04 — QUIT quedó en Program. M7 y EOF cerraron desde Archive con el mensaje de salida. |  |
-| AGB-RULE-001 | PARTIAL | L02 — La colocación inicial y las pruebas de pertenencia verificaron una ubicación por objeto de muestra. El diseño inicial sigue a cargo del autor del mapa, sin una comprobación global entre salas. L04 — Las pruebas heredadas y de despacho verificaron las referencias y sus ubicaciones en el mapa de la lección. |  |
-| AGB-RULE-002 | VERIFIED | L02 — `TryTake` y `TryDrop`. `TakeTests` verificó ausencia en origen e identidad en destino, y S2–S3 mostraron ambos sentidos de la transferencia. L04 — `CommandDispatchTests`, las pruebas de transferencia heredadas y M1 verificaron la operación delegada y la conservación de la instancia original. |  |
-| AGB-RULE-003 | PARTIAL | L01 — `Player.CurrentRoom`, `RoomTests` y `PlayerTests` aprobadas. M3 y M9 confirmaron la persistencia de las conexiones y de la ubicación. L02 — `TakeTests` y S3 verificaron que Old Coin conservó su ubicación después de salir de Archive y regresar. L04 — M1 y las pruebas heredadas confirmaron que las colecciones del jugador y de las salas conservan su estado entre comandos. | Evidencia del estado de Lesson 01. |
-| AGB-RULE-004 |  |  |  |
-| AGB-RULE-005 |  |  |  |
+| AGB-RULE-001 | PARTIAL | L02 — La colocación inicial y las pruebas de pertenencia verificaron una ubicación por objeto de muestra. El diseño inicial sigue a cargo del autor del mapa, sin una comprobación global entre salas. L04 — Las pruebas heredadas y de despacho verificaron las referencias y sus ubicaciones en el mapa de la lección. L05 — Una Lamp se inicializa en Gallery. `LampTests` y E1 verificaron su pertenencia al origen o al destino durante las transferencias. |  |
+| AGB-RULE-002 | VERIFIED | L02 — `TryTake` y `TryDrop`. `TakeTests` verificó ausencia en origen e identidad en destino, y S2–S3 mostraron ambos sentidos de la transferencia. L04 — `CommandDispatchTests`, las pruebas de transferencia heredadas y M1 verificaron la operación delegada y la conservación de la instancia original. L05 — `TryTake` y `TryDrop` mantienen la misma referencia de Lamp entre sala e inventario, comprobada en `LampTests` y E1. |  |
+| AGB-RULE-003 | PARTIAL | L01 — `Player.CurrentRoom`, `RoomTests` y `PlayerTests` aprobadas. M3 y M9 confirmaron la persistencia de las conexiones y de la ubicación. L02 — `TakeTests` y S3 verificaron que Old Coin conservó su ubicación después de salir de Archive y regresar. L04 — M1 y las pruebas heredadas confirmaron que las colecciones del jugador y de las salas conservan su estado entre comandos. L05 — E1 y E3 verificaron que la lámpara conserva su estado durante el traslado, el depósito y la recuperación. | Evidencia del estado de Lesson 01. |
+| AGB-RULE-004 | PARTIAL | L05 — M5 comprobó rechazo cuando un objeto ordinario no admite USE. M6 y M7 verificaron que el Grue tiene prioridad en oscuridad. |  |
+| AGB-RULE-005 | PARTIAL | L05 — `Lamp : Item` añade un interruptor; el despacho de USE distingue una Lamp de un objeto ordinario. Quedan otros comportamientos de uso. |  |
 | AGB-NFR-001 | VERIFIED | L01 — `Program.Main`. M1–M9 se ejecutaron por la consola de texto. L02 — La interfaz de consola permitió usar todas las funciones de Lesson 02 en S1–S5. L04 — La consola sigue siendo la interfaz de juego. Se verificaron los seis comandos en ejecuciones de consola. | Interfaz de texto verificada para Lesson 01. |
-| AGB-NFR-002 | PARTIAL | L01 — `Program.Main`, `Player.TryMove`. M1–M9 mostraron las respuestas esperadas. L02 — S2–S5 mostraron mensajes de recogida y depósito, y avisos de objetos ausentes y sintaxis inválida. L04 — M1–M7 y la regresión iluminada conservaron mensajes de éxito, rechazo, derrota y salida. | Respuestas verificadas para los comandos de Lesson 01. |
-| AGB-NFR-003 | PARTIAL | L01 — `Program.NormalizeInput`, `InputTests` aprobadas. M1–M2 y M4–M8 terminaron normalmente. L02 — `InputTests` heredadas y S4–S5 verificaron entradas inválidas y nombres de varias palabras sin distinción de mayúsculas. EOF después de moverse y EOF inmediato cerraron normalmente. L04 — M2, M3 y la regresión de consola verificaron sintaxis, nombres de varias palabras, entradas desconocidas, normalización y EOF. | Verificados espacios, mayúsculas, comandos inválidos y fin de entrada para Lesson 01. |
+| AGB-NFR-002 | PARTIAL | L01 — `Program.Main`, `Player.TryMove`. M1–M9 mostraron las respuestas esperadas. L02 — S2–S5 mostraron mensajes de recogida y depósito, y avisos de objetos ausentes y sintaxis inválida. L04 — M1–M7 y la regresión iluminada conservaron mensajes de éxito, rechazo, derrota y salida. L05 — M1, M3 y M5–M10 registraron avisos de posesión, interruptor, oscuridad, incompatibilidad, sintaxis y derrota. | Respuestas verificadas para los comandos de Lesson 01. |
+| AGB-NFR-003 | PARTIAL | L01 — `Program.NormalizeInput`, `InputTests` aprobadas. M1–M2 y M4–M8 terminaron normalmente. L02 — `InputTests` heredadas y S4–S5 verificaron entradas inválidas y nombres de varias palabras sin distinción de mayúsculas. EOF después de moverse y EOF inmediato cerraron normalmente. L04 — M2, M3 y la regresión de consola verificaron sintaxis, nombres de varias palabras, entradas desconocidas, normalización y EOF. L05 — USE sin nombre se rechazó antes del peligro. La búsqueda ignora mayúsculas; los objetivos ausentes o no portados conservan las respuestas según la luz inicial. | Verificados espacios, mayúsculas, comandos inválidos y fin de entrada para Lesson 01. |
 | AGB-NFR-004 |  |  |  |
-| AGB-NFR-005 | PARTIAL | L04 — La solución existente compiló con 0 errores y 0 advertencias. Las 39 pruebas del proyecto xUnit pasaron. Queda la documentación de reproducción del Capstone final. |  |
-| AGB-NFR-006 | VERIFIED | L03 — `DescribeGrueEncounter` dio respuestas distintas a GO, TAKE, DROP, LOOK e INVENTORY en D2–D4. Los mensajes no mostraron el contenido oculto ni anunciaron un traslado completado. L04 — Cada comando aporta `DescribeInterruptedAttempt`. Los cinco encuentros produjeron la misma salida que Lesson 03. Las pruebas nuevas verificaron GO, TAKE e INVENTORY. |  |
+| AGB-NFR-005 | PARTIAL | L04 — La solución existente compiló con 0 errores y 0 advertencias. Las 39 pruebas del proyecto xUnit pasaron. Queda la documentación de reproducción del Capstone final. L05 — `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame` completaron correctamente. Queda la entrega final del repositorio. |  |
+| AGB-NFR-006 | PARTIAL | L03 — `DescribeGrueEncounter` dio respuestas distintas a GO, TAKE, DROP, LOOK e INVENTORY en D2–D4. Los mensajes no mostraron el contenido oculto ni anunciaron un traslado completado. L04 — Cada comando aporta `DescribeInterruptedAttempt`. Los cinco encuentros produjeron la misma salida que Lesson 03. Las pruebas nuevas verificaron GO, TAKE e INVENTORY. L05 — USE interrumpido tuvo su propia narración en M6, M7 y E2; se conservaron las narraciones heredadas. Evidencia del conjunto actual de comandos. |  |
 
 ## Evidencia de Lesson 01
 
@@ -273,3 +273,115 @@ Se ejecutó el juego con el depurador de C# en VS Code. Un ejecutable temporal f
 - GO, LOOK, TAKE, DROP e INVENTORY tienen sus cinco implementaciones. El coordinador busca y despacha mediante referencias de interfaz.
 - Program conserva QUIT, EOF, la comprobación central del Grue y el mensaje fijo de derrota. Se retiró `DescribeGrueEncounter`.
 - Las cuatro pruebas nuevas cubren despacho, narración y rechazo de verbos desconocidos. Las 35 pruebas heredadas siguen intactas.
+
+## Evidencia de Lesson 05
+
+Fuente del profesor — Lamp v3.4.2, revisión 2026.11.30.3, y Capstone Instructions v1.2.3.
+
+- `main` estaba limpia y coincidía con GitHub en `3556d10`. La compilación inicial terminó con 0 errores y 0 advertencias. Pasaron las 39 pruebas heredadas.
+- En `lesson-05`, `dotnet build` terminó con 0 errores y 0 advertencias. `dotnet test` aprobó 48 casos, con 0 fallos y 0 omitidos. Las nueve pruebas se tomaron del documento y las 39 existentes quedaron intactas. No había pruebas con llamadas incompatibles a `ShowRoom(Room)`.
+- `dotnet run --project src/AdventureGame` ejecutó la ruta Gallery → Archive, con encendido, apagado, reactivación, LOOK explícito y salida voluntaria.
+- El resumen del profesor menciona una descripción genérica al apagar. El contrato, las pruebas y el código indican el aviso `The room falls dark.` y que USE no muestra la sala. Se siguió ese contrato. El aviso de que el jugador no puede ver la sala se emite cuando se llama a `ShowRoom` sin luz, como al entrar en Archive con Lamp apagada.
+
+### Once escenarios manuales
+
+| Caso | Evidencia observada |
+|---|---|
+| M1 — Uso ordinario | En Gallery, USE LAMP sin portarla informó `You are not carrying LAMP.`. TAKE LAMP la recogió y el siguiente USE la encendió. |
+| M2 — Archive iluminada | Con Lamp encendida en el inventario, tanto GO NORTH como LOOK mostraron la descripción, salidas y Brass Token. |
+| M3 — Reactivación segura | USE apagó Lamp y mostró `The room falls dark.`. El siguiente USE restauró la luz sin redisplay. LOOK mostró Archive. La variante que omitió LOOK solo mostró la descripción de Archive una vez, al entrar. |
+| M4 — Soltar y recuperar Lamp activa | DROP mantuvo la visibilidad. LOOK mostró `Items: Brass Token, Lamp`. TAKE la recuperó y el siguiente LOOK seguía mostrando Archive. En otra ejecución, USE con Lamp en el suelo dio un fallo normal por falta de posesión. |
+| M5 — Uso incompatible con luz | USE OLD COIN con la moneda portada mostró `You cannot use the Old Coin.`; INVENTORY confirmó que seguía en posesión. |
+| M6 — USE inseguro de objeto no portado | En Archive sin luz, USE OLD COIN mostró la narración de USE y la derrota, sin el aviso normal de posesión. |
+| M7 — USE inseguro de objeto inexistente | En otra ejecución, USE MICROPHONE produjo la derrota sin emitir el mensaje de posesión. |
+| M8 — Retirada tras apagar | USE apagó Lamp y dejó Archive a oscuras. GO SOUTH regresó a Gallery y QUIT terminó normalmente. |
+| M9 — Retirada tras soltar | DROP dejó Lamp encendida en Archive. GO SOUTH y QUIT se ejecutaron sin derrota ni aviso de pérdida de luz. |
+| M10 — USE sin argumento | En Archive oscuro, USE mostró el aviso de sintaxis. GO SOUTH permitió regresar y QUIT cerró la sesión. |
+| M11 — Regresión anterior | GO NORTH desde Entrance falló y conservó la ubicación. En Gallery, TAKE, INVENTORY, DROP y LOOK mostraron la transferencia y devolución de Copper Ring. |
+
+También se verificó que una Lamp activa en Gallery no ilumina Archive, que apagar la lámpara en Gallery no muestra aviso de oscuridad, que LOOK tras apagarla en Archive es fatal y que EOF desde Archive termina normalmente. La reactivación funcionó también al entrar con Lamp apagada ya en el inventario.
+
+### E1 — Trace the same Lamp through transfers
+
+La tabla registra el estado después de cada paso. GO EAST deja al jugador en el punto anterior a TAKE.
+
+| Paso | Sala actual | `CurrentRoom.IsLit` | Ubicación de la Lamp original | `IsOn` | `HasLight(player)` |
+|---|---|---|---|---|---|
+| GO EAST, antes de TAKE | Gallery | true | Gallery.Items | false | true |
+| TAKE LAMP | Gallery | true | Player.Inventory | false | true |
+| USE LAMP | Gallery | true | Player.Inventory | true | true |
+| GO NORTH | Archive | false | Player.Inventory | true | true |
+| DROP LAMP | Archive | false | Archive.Items | true | true |
+| LOOK, después de DROP | Archive | false | Archive.Items | true | true |
+| TAKE LAMP, recuperación | Archive | false | Player.Inventory | true | true |
+
+```mermaid
+flowchart LR
+    G["Gallery.Items · Lamp apagada"] -->|"TryTake · Room.RemoveItem y adición al inventario"| I["Player.Inventory · misma Lamp apagada"]
+    I -->|"USE cambia IsOn; GO mueve al jugador"| A["Player.Inventory en Archive · misma Lamp encendida"]
+    A -->|"TryDrop · Room.PlaceItem y retiro del inventario"| R["Archive.Items · misma Lamp encendida"]
+    R -->|"TryTake · recuperación"| B["Player.Inventory · misma Lamp encendida"]
+```
+
+Player inicia las transferencias; Room modifica su propia colección mediante `RemoveItem` o `PlaceItem`. Cada operación mueve una referencia existente. La luz en Gallery depende de la iluminación normal. Tras el depósito en Archive, la referencia activa en la sala proporciona la luz.
+
+### E2 — Diagnose an unsafe USE path
+
+El fragmento propuesto busca el objeto antes de evaluar el peligro. Si el objeto no se porta, `carriesTarget` sigue en `false`, el fragmento imprime el fallo normal y su `continue` omite el Grue. El fragmento se analizó como hipótesis y no se incorporó al juego.
+
+| Intento independiente en Archive sin luz | Salida incorrecta prevista con el fragmento | Resultado real |
+|---|---|---|
+| USE OLD COIN, moneda en Gallery | `You are not carrying OLD COIN.` y otro prompt. | Narración de USE y derrota; sin fallo de posesión. |
+| USE LAMP, Lamp apagada en Gallery | `You are not carrying LAMP.` y otro prompt. | Narración de USE y derrota; sin fallo de posesión. |
+
+```mermaid
+flowchart TD
+    A["Normalizar y reconocer verbo"] --> B{"Sintaxis válida"}
+    B -- No --> R["Aviso y nuevo prompt"]
+    B -- Sí --> Q{"QUIT"}
+    Q -- Sí --> X["Despedida y fin"]
+    Q -- No --> C{"¿Hay luz al iniciar?"}
+    C -- Sí --> E["Execute · comprobar efecto normal"]
+    C -- No --> D{"¿Retirada real o USE de una Lamp portada y apagada?"}
+    D -- Sí --> E
+    D -- No --> F["Narración del intento y derrota"]
+```
+
+USE sin argumento sale por sintaxis. La búsqueda en la rama oscura sirve para comprobar solo la excepción de reactivación. Si la sala tiene luz, la falta de posesión y el uso incompatible se resuelven en `UseCommand.Execute`.
+
+### E3 — Explain light loss and the next command
+
+Los dos recorridos empiezan independientemente en Archive con Lamp encendida y portada.
+
+| Recorrido | Comando | Luz al iniciar | Excepción | ¿Ejecutó la operación? | Resultado |
+|---|---|---|---|---|---|
+| Apagado y reactivación | USE LAMP | Sí | Ninguna | Sí | Lamp portada, apagada. Aviso de oscuridad, sin derrota. |
+| Apagado y reactivación | USE LAMP | No | Reactivación de Lamp portada y apagada | Sí | Lamp portada, encendida. La sala se ilumina sin mostrarse automáticamente. |
+| Apagado y reactivación | LOOK | Sí | Ninguna | Sí | Se muestran Archive y Brass Token. |
+| Depósito activo | DROP LAMP | Sí | Ninguna | Sí | Lamp encendida en Archive.Items. La sala sigue iluminada. |
+| Depósito activo | LOOK | Sí | Ninguna | Sí | Se muestran Brass Token y Lamp. |
+| Depósito activo | TAKE LAMP | Sí | Ninguna | Sí | La misma Lamp sigue encendida en el inventario. |
+
+Apagar cambia la luz para el siguiente comando. El DROP activo cambia la colección que contiene la lámpara y conserva la iluminación. La variante con LOOK inmediatamente después de apagar confirmó que un siguiente intento sin excepción es fatal.
+
+### Inspecciones con breakpoints
+
+Se ejecutó el juego en el depurador de C# de VS Code. Un ejecutable temporal fuera del repositorio suministró la entrada a `Program.Main`. Los breakpoints se retiraron tras ambas sesiones.
+
+| Punto de inspección | Estado observado |
+|---|---|
+| Llegada a Gallery, antes de TAKE | `gallery.Items[2] == lamp` dio `true`; inventario vacío, `IsOn = false` y `HasLight(player) = true`. |
+| Después de TAKE en Gallery | `player.Inventory[0] == lamp` dio `true`; la lámpara seguía apagada. |
+| Dentro de `Lamp.Toggle` | Antes y después de cambiar el interruptor, `this == player.Inventory[0]` dio `true`. `IsOn` cambió de `false` a `true`. |
+| Llegada a Archive con Lamp portada | `CurrentRoom.IsLit = false`, `player.Inventory[0] == lamp` y `HasLight(player) = true`. |
+| En `DropCommand.Execute`, después de `TryDrop` | El inventario quedó vacío, `archive.Items[1] == lamp` dio `true`, y `IsOn` y `HasLight(player)` siguieron en `true`. |
+| Después de recuperar Lamp en Archive | `player.Inventory[0] == lamp` volvió a dar `true`. `IsOn` y `HasLight(player)` siguieron en `true`. |
+| TAKE BRASS TOKEN fatal, en otra sesión | En la narración y justo antes del `break`, `HasLight(player) = false`, el jugador seguía en Archive, `archive.Items[0] == brassToken` dio `true`, y el inventario seguía vacío. Lamp seguía apagada en Gallery. |
+
+### Checkpoint de Lesson 05
+
+- Una instancia inicial de Lamp en Gallery hereda identidad y descripción de Item. Su interruptor está encapsulado. USE consulta la posesión.
+- UseCommand es el sexto comando de juego registrado mediante ICommand. QUIT y el Grue siguen en Program.
+- HasLight deriva la iluminación de la sala, de las lámparas portadas y de las lámparas en la sala. GO y LOOK usan un único `ShowRoom(Player)`.
+- La reactivación segura, la recuperación de Lamp en el suelo, el LOOK explícito y la retirada se comprobaron mediante pruebas y consola.
+- Las nueve pruebas nuevas cubren identidad, luz, USE y el peligro, junto a las 39 pruebas heredadas.
