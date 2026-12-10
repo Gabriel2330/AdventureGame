@@ -6,22 +6,22 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
-| AGB-FR-001 | VERIFIED | L01 — `Room.Connect`, `RoomTests` y `RoomConnectionTests` aprobadas. M3 recorrió ambas conexiones en los dos sentidos. L02 — `Room.Connect` y pruebas heredadas de topología y conexiones. S1–S3 recorrieron las tres salas. L04 — Room y sus conexiones permanecen intactos. Las pruebas heredadas y M3 verificaron el mapa. | Tres salas conectadas. |
-| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. L03 — `ShowRoom` conservó la vista en Gallery y ocultó descripción, salidas y objetos en Archive (D1, inspección directa). Queda la iluminación activa. L04 — `LookCommand.Execute` delega en `ShowRoom`. M1, M3 y M8 verificaron la vista normal y la ocultación en oscuridad. Queda la iluminación activa. L05 — `ShowRoom(Player)` y los comandos GO y LOOK enseñaron la descripción y Brass Token con luz de una lámpara cargada o en el suelo (L05 M2–M4). Queda la cobertura de los contenidos de lecciones posteriores. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
-| AGB-FR-003 | PARTIAL | L01 — `Program.Main`, `Player.TryMove` y `PlayerTests` aprobadas. M3 completó el recorrido de ida y vuelta. L02 — `TryMove` y `GO` pasaron la regresión heredada. S3 navegó de Archive a Gallery y de vuelta. L03 — `TryMove` registró la dirección recíproca en cada movimiento exitoso (E2); D1 verificó el regreso. Quedan las puertas cerradas. L04 — `GoCommand.Execute` delega en `TryMove`. M1 y M3 verificaron movimiento exitoso y retirada. Queda el bloqueo por puertas. | Movimiento por salidas verificadas. Queda el bloqueo por puertas cerradas. |
-| AGB-FR-004 | PARTIAL | L01 — `Player.TryMove` y `PlayerTests` aprobadas. M4 y M5 mostraron el rechazo y conservaron Entrance. L02 — `PlayerTests` verificó salidas ausentes y direcciones rechazadas. S4 y la regresión manual confirmaron que el jugador permanece en Entrance. L03 — Las pruebas de estado y E2 verificaron que el fallo preserva ubicación y retorno. D2 verificó la precedencia del Grue y la regresión iluminada mostró errores normales. Quedan los demás bloqueos. L04 — M2 conservó los mensajes de salida ausente y dirección desconocida y la ubicación en Entrance. Quedan los demás bloqueos. | Verificadas la salida ausente y la dirección desconocida. Quedan los demás bloqueos del GDD. |
-| AGB-FR-005 | VERIFIED | L03 — `Room.IsLit` y `ShowRoom`. D1 ocultó el contenido original. La inspección directa de `ShowRoom` comprobó que el token y el enlace se preservan. Queda la iluminación con lámpara. L04 — `ShowRoom` y `IsLit` siguen ocultando la descripción, las salidas y Brass Token en M8. Queda la iluminación activa. L05 — `HasLight` y `ShowRoom(Player)`. M2–M4 y las pruebas de luz confirmaron visibilidad con luz local y ocultación en Archive sin luz, incluso con una lámpara activa en Gallery. |  |
-| AGB-FR-006 | VERIFIED | L03 — `ReturnDirection`, la fase de peligro, `GrueCommandTests` y D1–D6 verificaron el peligro por intento, el orden de las fases y las excepciones en oscuridad. Quedan las reglas de lámpara y pérdida de luz. L04 — Program conserva una sola comprobación del Grue tras la sintaxis. M3–M7 y `GrueCommandTests` verificaron el orden y las excepciones. Quedan las reglas de lámpara. L05 — La comprobación central usa la iluminación al iniciar la acción. M3 y M6–M10 confirmaron reactivación, precedencia frente a fallos normales, retirada y rechazo sintáctico seguro. LOOK tras apagar la lámpara fue fatal. |  |
-| AGB-FR-007 | VERIFIED | L05 — `Lamp.Toggle`, `Player.FindItem` y `UseCommand`. M1–M4 comprobaron posesión, encendido y apagado, luz tras DROP, recuperación e inspección mediante LOOK explícito. |  |
+| AGB-FR-001 | VERIFIED | L01 — `Room.Connect`, `RoomTests` y `RoomConnectionTests` aprobadas. M3 recorrió ambas conexiones en los dos sentidos. L02 — `Room.Connect` y pruebas heredadas de topología y conexiones. S1–S3 recorrieron las tres salas. L04 — Room y sus conexiones permanecen intactos. Las pruebas heredadas y M3 verificaron el mapa. L06 — Storage quedó al este de Gallery. M3 recorrió la conexión en ambos sentidos y las pruebas heredadas conservaron el resto del grafo. | Tres salas conectadas. |
+| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. L03 — `ShowRoom` conservó la vista en Gallery y ocultó descripción, salidas y objetos en Archive (D1, inspección directa). Queda la iluminación activa. L04 — `LookCommand.Execute` delega en `ShowRoom`. M1, M3 y M8 verificaron la vista normal y la ocultación en oscuridad. Queda la iluminación activa. L05 — `ShowRoom(Player)` y los comandos GO y LOOK enseñaron la descripción y Brass Token con luz de una lámpara cargada o en el suelo (L05 M2–M4). Queda la cobertura de los contenidos de lecciones posteriores. L06 — `ShowRoom(Player)` mostró el estado de la puerta en Gallery y Storage, incluso con Storage sin objetos sueltos (M1, M3). M8 conservó la ocultación. Quedan los contenidos de lecciones posteriores. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
+| AGB-FR-003 | VERIFIED | L01 — `Program.Main`, `Player.TryMove` y `PlayerTests` aprobadas. M3 completó el recorrido de ida y vuelta. L02 — `TryMove` y `GO` pasaron la regresión heredada. S3 navegó de Archive a Gallery y de vuelta. L03 — `TryMove` registró la dirección recíproca en cada movimiento exitoso (E2); D1 verificó el regreso. Quedan las puertas cerradas. L04 — `GoCommand.Execute` delega en `TryMove`. M1 y M3 verificaron movimiento exitoso y retirada. Queda el bloqueo por puertas. L06 — `TryMove` bloqueó el paso con la puerta cerrada. M1–M3 y `DoorTests` verificaron el paso en ambos sentidos tras abrir. | Movimiento por salidas verificadas. Queda el bloqueo por puertas cerradas. |
+| AGB-FR-004 | PARTIAL | L01 — `Player.TryMove` y `PlayerTests` aprobadas. M4 y M5 mostraron el rechazo y conservaron Entrance. L02 — `PlayerTests` verificó salidas ausentes y direcciones rechazadas. S4 y la regresión manual confirmaron que el jugador permanece en Entrance. L03 — Las pruebas de estado y E2 verificaron que el fallo preserva ubicación y retorno. D2 verificó la precedencia del Grue y la regresión iluminada mostró errores normales. Quedan los demás bloqueos. L04 — M2 conservó los mensajes de salida ausente y dirección desconocida y la ubicación en Entrance. Quedan los demás bloqueos. L06 — M1 y E2 verificaron el aviso y la conservación de Gallery y WEST al bloquearse el paso. Las pruebas heredadas cubren direcciones inválidas y ausentes. Quedan otros bloqueos del GDD. | Verificadas la salida ausente y la dirección desconocida. Quedan los demás bloqueos del GDD. |
+| AGB-FR-005 | VERIFIED | L03 — `Room.IsLit` y `ShowRoom`. D1 ocultó el contenido original. La inspección directa de `ShowRoom` comprobó que el token y el enlace se preservan. Queda la iluminación con lámpara. L04 — `ShowRoom` y `IsLit` siguen ocultando la descripción, las salidas y Brass Token en M8. Queda la iluminación activa. L05 — `HasLight` y `ShowRoom(Player)`. M2–M4 y las pruebas de luz confirmaron visibilidad con luz local y ocultación en Archive sin luz, incluso con una lámpara activa en Gallery. L06 — M7 mostró Iron Key y Brass Token con luz. M8 confirmó que la sala y la llave permanecen ocultas sin luz y que la llave conserva su ubicación. |  |
+| AGB-FR-006 | VERIFIED | L03 — `ReturnDirection`, la fase de peligro, `GrueCommandTests` y D1–D6 verificaron el peligro por intento, el orden de las fases y las excepciones en oscuridad. Quedan las reglas de lámpara y pérdida de luz. L04 — Program conserva una sola comprobación del Grue tras la sintaxis. M3–M7 y `GrueCommandTests` verificaron el orden y las excepciones. Quedan las reglas de lámpara. L05 — La comprobación central usa la iluminación al iniciar la acción. M3 y M6–M10 confirmaron reactivación, precedencia frente a fallos normales, retirada y rechazo sintáctico seguro. LOOK tras apagar la lámpara fue fatal. L06 — M5 verificó que OPEN bien formado provoca derrota antes de buscar la puerta. M6 confirmó el rechazo sintáctico seguro y la retirada. Las pruebas heredadas cubren la reactivación. |  |
+| AGB-FR-007 | VERIFIED | L05 — `Lamp.Toggle`, `Player.FindItem` y `UseCommand`. M1–M4 comprobaron posesión, encendido y apagado, luz tras DROP, recuperación e inspección mediante LOOK explícito. L06 — M2 y M7 confirmaron la luz de la lámpara portada. La regresión adicional y las pruebas heredadas confirmaron la lámpara en el suelo, su recuperación y la reactivación. |  |
 | AGB-FR-008 | VERIFIED | L02 — `Room.Items`, `PlaceItem` y `ShowRoom`. `ItemTests` verificó varias referencias y el rechazo de duplicados. S1 mostró cero objetos en Entrance y dos en Gallery. L04 — Las colecciones de Room permanecen intactas. M1 y `ItemTests` verificaron el contenido de Gallery y la identidad. L05 — M1 mostró Old Coin, Copper Ring y una única Lamp en Gallery. Archive conservó Brass Token y mostró Lamp tras DROP en M4. |  |
 | AGB-FR-009 | VERIFIED | L02 — `Player.TryTake` y `TAKE`. `TakeTests` verificó transferencias y rechazos. S2 retiró los objetos de sus salas de origen. L04 — `TakeCommand.Execute` delega en `TryTake`. `CommandDispatchTests` verificó la instancia original y M1 mostró la recogida. L05 — `TryTake` heredado. M1 y M4 verificaron la recogida de Lamp de Gallery y su recuperación en Archive. `LampTests` verificó la referencia. |  |
 | AGB-FR-010 | VERIFIED | L02 — `Player.Inventory` y `ShowInventory`. `TakeTests` verificó varias referencias. S1 mostró inventario vacío y S2 mostró los objetos en orden de recogida. L04 — `InventoryCommand.Execute` delega en `ShowInventory`. M1 y la regresión iluminada mostraron el inventario y sus descripciones. L05 — M4, M5 y M11 mostraron los objetos portados y sus descripciones con INVENTORY. |  |
 | AGB-FR-011 | VERIFIED | L02 — `Player.TryDrop`, `Room.PlaceItem` y `DROP`. `TakeTests` y S3 verificaron que Old Coin quedó en la sala actual y pudo recogerse de nuevo. L04 — `DropCommand.Execute` delega en `TryDrop`. M1 y E1 verificaron el depósito en la sala actual. L05 — `TryDrop` heredado. M4 y M11 verificaron que Lamp y Copper Ring se quedan en la sala actual y que el depósito no altera el interruptor. |  |
 | AGB-FR-012 | PARTIAL | L05 — `UseCommand` permite usar la Lamp portada. M1 y M4 confirmaron rechazo normal si no se porta. Quedan los demás objetos usables. |  |
 | AGB-FR-013 | PARTIAL | L05 — USE cambia la luz de Lamp y rechaza Old Coin cuando se llega a la operación normal (M1, M5). Quedan los efectos de Potion y Weapon. |  |
-| AGB-FR-014 |  |  |  |
-| AGB-FR-015 |  |  |  |
-| AGB-FR-016 |  |  |  |
+| AGB-FR-014 | PARTIAL | L06 — Iron Door empieza cerrada y bloqueada, y bloquea el paso (M1). `DoorTests` también probó una puerta cerrada sin llave en un mundo aislado. Quedan esa puerta en el mapa de juego y el cofre. |  |
+| AGB-FR-015 | PARTIAL | L06 — `Door.TryOpen` comparó la llave exacta con `ReferenceEquals`. M2 y E3 comprobaron apertura sin consumo. Quedan los demás objetos cerrados con llave. |  |
+| AGB-FR-016 | PARTIAL | L06 — E1 verificó apertura de una puerta cerrada sin bloqueo y M3 verificó un segundo OPEN sin cambio. Quedan los demás objetos que pueden abrirse. |  |
 | AGB-FR-017 |  |  |  |
 | AGB-FR-018 |  |  |  |
 | AGB-FR-019 |  |  |  |
@@ -31,17 +31,17 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | AGB-FR-023 |  |  |  |
 | AGB-FR-024 | PARTIAL | L03 — `GrueCommandTests` y D2–D4 verificaron que la derrota termina la sesión antes de ejecutar el comando. Quedan el estado de salud general y las otras causas de derrota. L04 — La derrota en M4–M6 terminó la sesión sin ejecutar la operación normal. Quedan las demás causas de derrota. |  |
 | AGB-FR-025 | VERIFIED | L03 — `QUIT` cerró voluntariamente desde Archive en D6. EOF siguió la misma ruta. L04 — QUIT quedó en Program. M7 y EOF cerraron desde Archive con el mensaje de salida. |  |
-| AGB-RULE-001 | PARTIAL | L02 — La colocación inicial y las pruebas de pertenencia verificaron una ubicación por objeto de muestra. El diseño inicial sigue a cargo del autor del mapa, sin una comprobación global entre salas. L04 — Las pruebas heredadas y de despacho verificaron las referencias y sus ubicaciones en el mapa de la lección. L05 — Una Lamp se inicializa en Gallery. `LampTests` y E1 verificaron su pertenencia al origen o al destino durante las transferencias. |  |
-| AGB-RULE-002 | VERIFIED | L02 — `TryTake` y `TryDrop`. `TakeTests` verificó ausencia en origen e identidad en destino, y S2–S3 mostraron ambos sentidos de la transferencia. L04 — `CommandDispatchTests`, las pruebas de transferencia heredadas y M1 verificaron la operación delegada y la conservación de la instancia original. L05 — `TryTake` y `TryDrop` mantienen la misma referencia de Lamp entre sala e inventario, comprobada en `LampTests` y E1. |  |
-| AGB-RULE-003 | PARTIAL | L01 — `Player.CurrentRoom`, `RoomTests` y `PlayerTests` aprobadas. M3 y M9 confirmaron la persistencia de las conexiones y de la ubicación. L02 — `TakeTests` y S3 verificaron que Old Coin conservó su ubicación después de salir de Archive y regresar. L04 — M1 y las pruebas heredadas confirmaron que las colecciones del jugador y de las salas conservan su estado entre comandos. L05 — E1 y E3 verificaron que la lámpara conserva su estado durante el traslado, el depósito y la recuperación. | Evidencia del estado de Lesson 01. |
-| AGB-RULE-004 | PARTIAL | L05 — M5 comprobó rechazo cuando un objeto ordinario no admite USE. M6 y M7 verificaron que el Grue tiene prioridad en oscuridad. |  |
+| AGB-RULE-001 | PARTIAL | L02 — La colocación inicial y las pruebas de pertenencia verificaron una ubicación por objeto de muestra. El diseño inicial sigue a cargo del autor del mapa, sin una comprobación global entre salas. L04 — Las pruebas heredadas y de despacho verificaron las referencias y sus ubicaciones en el mapa de la lección. L05 — Una Lamp se inicializa en Gallery. `LampTests` y E1 verificaron su pertenencia al origen o al destino durante las transferencias. L06 — Se creó una sola Iron Key y M2 la recuperó de Archive. E1 verificó que los dos lados apuntan a una única Door. Quedan otros objetos del juego final. |  |
+| AGB-RULE-002 | VERIFIED | L02 — `TryTake` y `TryDrop`. `TakeTests` verificó ausencia en origen e identidad en destino, y S2–S3 mostraron ambos sentidos de la transferencia. L04 — `CommandDispatchTests`, las pruebas de transferencia heredadas y M1 verificaron la operación delegada y la conservación de la instancia original. L05 — `TryTake` y `TryDrop` mantienen la misma referencia de Lamp entre sala e inventario, comprobada en `LampTests` y E1. L06 — TAKE transfirió Iron Key de Archive al inventario en M2. E3 comprobó que el desbloqueo conserva ambas referencias portadas. |  |
+| AGB-RULE-003 | PARTIAL | L01 — `Player.CurrentRoom`, `RoomTests` y `PlayerTests` aprobadas. M3 y M9 confirmaron la persistencia de las conexiones y de la ubicación. L02 — `TakeTests` y S3 verificaron que Old Coin conservó su ubicación después de salir de Archive y regresar. L04 — M1 y las pruebas heredadas confirmaron que las colecciones del jugador y de las salas conservan su estado entre comandos. L05 — E1 y E3 verificaron que la lámpara conserva su estado durante el traslado, el depósito y la recuperación. L06 — La puerta se mantuvo abierta al regresar desde Storage y la llave siguió portada en M2–M3. E2 comprobó el estado tras un movimiento rechazado. | Evidencia del estado de Lesson 01. |
+| AGB-RULE-004 | PARTIAL | L05 — M5 comprobó rechazo cuando un objeto ordinario no admite USE. M6 y M7 verificaron que el Grue tiene prioridad en oscuridad. L06 — M4 rechazó un objetivo de OPEN no disponible. E3 rechazó una llave de aspecto idéntico y M5 verificó la prioridad del Grue. Quedan otros usos y objetivos. |  |
 | AGB-RULE-005 | PARTIAL | L05 — `Lamp : Item` añade un interruptor; el despacho de USE distingue una Lamp de un objeto ordinario. Quedan otros comportamientos de uso. |  |
 | AGB-NFR-001 | VERIFIED | L01 — `Program.Main`. M1–M9 se ejecutaron por la consola de texto. L02 — La interfaz de consola permitió usar todas las funciones de Lesson 02 en S1–S5. L04 — La consola sigue siendo la interfaz de juego. Se verificaron los seis comandos en ejecuciones de consola. | Interfaz de texto verificada para Lesson 01. |
-| AGB-NFR-002 | PARTIAL | L01 — `Program.Main`, `Player.TryMove`. M1–M9 mostraron las respuestas esperadas. L02 — S2–S5 mostraron mensajes de recogida y depósito, y avisos de objetos ausentes y sintaxis inválida. L04 — M1–M7 y la regresión iluminada conservaron mensajes de éxito, rechazo, derrota y salida. L05 — M1, M3 y M5–M10 registraron avisos de posesión, interruptor, oscuridad, incompatibilidad, sintaxis y derrota. | Respuestas verificadas para los comandos de Lesson 01. |
-| AGB-NFR-003 | PARTIAL | L01 — `Program.NormalizeInput`, `InputTests` aprobadas. M1–M2 y M4–M8 terminaron normalmente. L02 — `InputTests` heredadas y S4–S5 verificaron entradas inválidas y nombres de varias palabras sin distinción de mayúsculas. EOF después de moverse y EOF inmediato cerraron normalmente. L04 — M2, M3 y la regresión de consola verificaron sintaxis, nombres de varias palabras, entradas desconocidas, normalización y EOF. L05 — USE sin nombre se rechazó antes del peligro. La búsqueda ignora mayúsculas; los objetivos ausentes o no portados conservan las respuestas según la luz inicial. | Verificados espacios, mayúsculas, comandos inválidos y fin de entrada para Lesson 01. |
+| AGB-NFR-002 | PARTIAL | L01 — `Program.Main`, `Player.TryMove`. M1–M9 mostraron las respuestas esperadas. L02 — S2–S5 mostraron mensajes de recogida y depósito, y avisos de objetos ausentes y sintaxis inválida. L04 — M1–M7 y la regresión iluminada conservaron mensajes de éxito, rechazo, derrota y salida. L05 — M1, M3 y M5–M10 registraron avisos de posesión, interruptor, oscuridad, incompatibilidad, sintaxis y derrota. L06 — M1–M6 registraron mensajes de bloqueo, llave ausente, desbloqueo, puerta ya abierta, objetivo desconocido, sintaxis y derrota. | Respuestas verificadas para los comandos de Lesson 01. |
+| AGB-NFR-003 | PARTIAL | L01 — `Program.NormalizeInput`, `InputTests` aprobadas. M1–M2 y M4–M8 terminaron normalmente. L02 — `InputTests` heredadas y S4–S5 verificaron entradas inválidas y nombres de varias palabras sin distinción de mayúsculas. EOF después de moverse y EOF inmediato cerraron normalmente. L04 — M2, M3 y la regresión de consola verificaron sintaxis, nombres de varias palabras, entradas desconocidas, normalización y EOF. L05 — USE sin nombre se rechazó antes del peligro. La búsqueda ignora mayúsculas; los objetivos ausentes o no portados conservan las respuestas según la luz inicial. L06 — M4 y M6 probaron OPEN sin nombre. La regresión de consola verificó OPEN de varias palabras, mayúsculas mixtas, espacios y el cierre por EOF. | Verificados espacios, mayúsculas, comandos inválidos y fin de entrada para Lesson 01. |
 | AGB-NFR-004 |  |  |  |
-| AGB-NFR-005 | PARTIAL | L04 — La solución existente compiló con 0 errores y 0 advertencias. Las 39 pruebas del proyecto xUnit pasaron. Queda la documentación de reproducción del Capstone final. L05 — `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame` completaron correctamente. Queda la entrega final del repositorio. |  |
-| AGB-NFR-006 | PARTIAL | L03 — `DescribeGrueEncounter` dio respuestas distintas a GO, TAKE, DROP, LOOK e INVENTORY en D2–D4. Los mensajes no mostraron el contenido oculto ni anunciaron un traslado completado. L04 — Cada comando aporta `DescribeInterruptedAttempt`. Los cinco encuentros produjeron la misma salida que Lesson 03. Las pruebas nuevas verificaron GO, TAKE e INVENTORY. L05 — USE interrumpido tuvo su propia narración en M6, M7 y E2; se conservaron las narraciones heredadas. Evidencia del conjunto actual de comandos. |  |
+| AGB-NFR-005 | PARTIAL | L04 — La solución existente compiló con 0 errores y 0 advertencias. Las 39 pruebas del proyecto xUnit pasaron. Queda la documentación de reproducción del Capstone final. L05 — `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame` completaron correctamente. Queda la entrega final del repositorio. L06 — `dotnet build`, `dotnet test` y `dotnet run --project src/AdventureGame` completaron correctamente. Queda la entrega final del repositorio. |  |
+| AGB-NFR-006 | PARTIAL | L03 — `DescribeGrueEncounter` dio respuestas distintas a GO, TAKE, DROP, LOOK e INVENTORY en D2–D4. Los mensajes no mostraron el contenido oculto ni anunciaron un traslado completado. L04 — Cada comando aporta `DescribeInterruptedAttempt`. Los cinco encuentros produjeron la misma salida que Lesson 03. Las pruebas nuevas verificaron GO, TAKE e INVENTORY. L05 — USE interrumpido tuvo su propia narración en M6, M7 y E2; se conservaron las narraciones heredadas. Evidencia del conjunto actual de comandos. L06 — OPEN interrumpido tuvo una narración propia en M5. El texto describe el intento sin identificar un objeto oculto ni afirmar que se abrió. |  |
 
 ## Evidencia de Lesson 01
 
@@ -385,3 +385,107 @@ Se ejecutó el juego en el depurador de C# de VS Code. Un ejecutable temporal fu
 - HasLight deriva la iluminación de la sala, de las lámparas portadas y de las lámparas en la sala. GO y LOOK usan un único `ShowRoom(Player)`.
 - La reactivación segura, la recuperación de Lamp en el suelo, el LOOK explícito y la retirada se comprobaron mediante pruebas y consola.
 - Las nueve pruebas nuevas cubren identidad, luz, USE y el peligro, junto a las 39 pruebas heredadas.
+
+## Evidencia de Lesson 06
+
+Fuente del profesor — Doors, Keys, and Locks v3.2.1, revisión 2026.11.30.2, y Capstone Instructions v1.2.3.
+
+- `main` coincidía con `origin/main` en `b54f0c1`, con árbol de trabajo limpio. La compilación inicial terminó con 0 errores y 0 advertencias y pasaron las 48 pruebas heredadas.
+- En `lesson-06`, `dotnet build` terminó con 0 errores y 0 advertencias y `dotnet test` aprobó 57 casos, con 0 fallos y 0 omitidos. Se añadieron siete pruebas en `DoorTests` y dos en `GrueCommandTests`.
+- `dotnet run --project src/AdventureGame` completó la secuencia del profesor desde el bloqueo inicial hasta Storage, retorno a Gallery y OPEN repetido. Iron Key siguió en el inventario tras abrir.
+- El ejemplo de `TryMove` repite la tabla de direcciones recíprocas. Se reutilizó `Room.GetReciprocalDirection`, ya presente en la solución, después de pasar todas las validaciones. La asignación conserva los cuatro resultados cardinales.
+- En la prueba heredada de Lamp en el suelo solo se ajustó la lista esperada de Archive de `Brass Token, Lamp` a `Brass Token, Iron Key, Lamp`, según la instrucción del profesor. Se conservaron las demás aserciones y las 48 pruebas heredadas.
+
+### Escenarios manuales
+
+| Caso | Evidencia observada |
+|---|---|
+| M1 — Paso bloqueado sin llave | El segundo GO EAST informó que Iron Door estaba cerrada y conservó Gallery. OPEN respondió que hacía falta su llave y LOOK siguió mostrando `EAST door: Iron Door (locked)`. |
+| M2 — Obtener la llave y abrir | Lamp permitió ver Iron Key junto a Brass Token en Archive. Tras recogerla y regresar, OPEN desbloqueó y abrió Iron Door. INVENTORY mostró Iron Key y su descripción. |
+| M3 — Recorrido recíproco | Se entró en Storage y se regresó a Gallery. Se mostró `WEST door: Iron Door (open)` en Storage y `EAST door: Iron Door (open)` en Gallery. OPEN repetido informó que ya estaba abierta. |
+| M4 — OPEN ausente o malformado | OPEN MICROPHONE dio el aviso de objetivo ausente en Gallery; OPEN sin nombre dio el aviso de sintaxis. LOOK confirmó que la puerta seguía bloqueada. |
+| M5 — Precedencia del Grue | OPEN IRON DOOR y OPEN MICROPHONE en Archive sin luz, en ejecuciones separadas, mostraron la narración y la derrota antes de cualquier aviso normal de búsqueda o bloqueo. |
+| M6 — Sintaxis y retirada segura | OPEN sin argumento en Archive sin luz mostró el aviso. GO SOUTH regresó a Gallery y QUIT terminó normalmente. |
+| M7 — Regresión de luz y objetos | Con Lamp portada y activa, LOOK mostró Archive, Iron Key y Brass Token. TAKE BRASS TOKEN lo movió al inventario y siguió allí tras volver a Gallery. |
+| M8 — Inspección directa de visibilidad | `Program.ShowRoom(new Player(archive))` en un montaje aislado mostró solo el aviso de oscuridad. Ocultó la descripción, la llave y la puerta de prueba, y conservó la referencia original de la llave. |
+
+La regresión adicional verificó el depósito y la recuperación de Lamp activa, fallo normal de USE mientras estaba en el suelo, reactivación segura, fin de entrada y OPEN de varias palabras con espacios y mayúsculas mixtas. Se comprobó OPEN en los tres mensajes de ayuda.
+
+### E1 — Trace a shared Door reference
+
+El montaje directo creó Gallery y Storage con una conexión este/oeste y una sola puerta cerrada sin llave requerida. Las dos consultas conservaron la misma referencia antes y después de una apertura.
+
+```mermaid
+flowchart LR
+    G["Gallery.GetDoor(EAST)"] --> D["La misma Iron Door"]
+    S["Storage.GetDoor(WEST)"] --> D
+    D --> A["Antes: IsLocked = false · IsOpen = false"]
+    D --> B["Después de OPEN: IsLocked = false · IsOpen = true"]
+```
+
+| Momento | Gallery.GetDoor(EAST) | Storage.GetDoor(WEST) | Estado en ambos lados |
+|---|---|---|---|
+| Antes de OPEN | Iron Door original | Misma Iron Door | Cerrada y desbloqueada |
+| Después de OPEN | Misma referencia de antes | Misma referencia de antes | Abierta y desbloqueada |
+
+Las salas guardan asociaciones direccionales. `TryOpen` modifica el estado en la instancia de Door, visible desde ambas asociaciones.
+
+### E2 — Diagnose movement that mutates state too early
+
+El fragmento hipotético modifica la ubicación antes de consultar la puerta. Si se mueve al jugador de Gallery a Storage y consulta EAST en Storage, la búsqueda pierde la puerta del paso, que en Storage está asociada con WEST. Si se detectara otro bloqueo en destino, podría devolver `false` con el jugador ya desplazado. El ternario también omite los recíprocos NORTH/SOUTH.
+
+Tras validar la dirección y obtener un destino existente, el orden corregido es:
+
+```csharp
+Door? door = CurrentRoom.GetDoor(direction);
+if (door is not null && !door.IsOpen)
+{
+    message = $"The {door.Name} is closed. You cannot pass.";
+    return false;
+}
+
+ReturnDirection = Room.GetReciprocalDirection(direction);
+CurrentRoom = destination;
+```
+
+| Estado comprobado | Sala | Retorno | Resultado |
+|---|---|---|---|
+| Después de moverse desde Entrance | Gallery | WEST | EAST exitoso |
+| Después del siguiente EAST con puerta cerrada | Gallery, misma referencia | WEST | `false`; aviso de puerta cerrada |
+
+El fragmento incorrecto se analizó sin incorporarlo al juego.
+
+### E3 — Distinguish a compatible Key from a lookalike
+
+Se crearon dos instancias con el mismo nombre y descripción. Solo la primera era la referencia que la puerta requería.
+
+```mermaid
+flowchart LR
+    D["Iron Door._requiredKey"] --> A["Item Iron Key · instancia compatible"]
+    B["Player.Inventory"] --> C["Item Iron Key · instancia parecida"]
+    B -->|"después del segundo TAKE"| A
+```
+
+| Llaves portadas antes de OPEN | Resultado observado | Estado del inventario después |
+|---|---|---|
+| Solo la instancia parecida | `false`; Iron Door sigue cerrada y bloqueada | Conservó la referencia de la instancia parecida |
+| Instancia parecida y la compatible | `true`; Iron Door se desbloqueó y abrió | Conservó las dos referencias originales en el mismo orden |
+
+### Inspecciones con breakpoints
+
+Se ejecutó el juego con el depurador de C# de VS Code. Un ejecutable temporal fuera del repositorio suministró la entrada a `Program.Main`. Los breakpoints se retiraron tras la sesión.
+
+| Punto de inspección | Estado observado |
+|---|---|
+| `Player.TryMove` en el retorno por puerta cerrada | El destino candidato era Storage, pero `player.CurrentRoom == gallery` dio `true`, `ReturnDirection` seguía en WEST e Iron Door seguía cerrada y bloqueada. |
+| `Door.TryOpen`, después de buscar la llave sin portarla | `_requiredKey.Name` era Iron Key, `carriesKey = false` e inventario vacío. Tras retornar, la puerta conservó `IsLocked = true` e `IsOpen = false`. |
+| `Door.TryOpen`, después de buscar la llave portada | `carriesKey = true`, el inventario tenía Lamp e Iron Key y `player.Inventory[1] == _requiredKey` dio `true`. Antes de la transición, la puerta aún estaba cerrada y bloqueada. |
+| Después de OPEN exitoso en `OpenCommand.Execute` | `IsLocked = false` e `IsOpen = true`. La llave original seguía en `player.Inventory[1]`. Las consultas Gallery EAST y Storage WEST devolvieron la misma referencia de Iron Door y desde Storage se observó abierta. |
+
+### Checkpoint de Lesson 06
+
+- Storage iluminada está al este de Gallery. Sus asociaciones EAST/WEST apuntan a una sola Iron Door.
+- Iron Key se coloca en Archive con Brass Token. La apertura comprueba identidad, conserva la llave y mantiene el invariante de que una puerta abierta está desbloqueada.
+- TryMove comprueba la puerta antes de actualizar ubicación o retorno. OPEN se despacha por ICommand, con sintaxis antes del Grue y búsqueda de puerta después.
+- `ShowRoom(Player)` mantiene el control de iluminación y muestra estados de puertas visibles aunque no haya objetos sueltos.
+- Las pruebas de estado, identidad, comandos y movimiento pasan junto con las regresiones heredadas.
