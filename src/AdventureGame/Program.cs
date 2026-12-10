@@ -13,12 +13,12 @@ public class Program
 		Room entrance = new Room("Entrance", "A dry stone chamber with daylight spilling through the doorway.");
 		Room gallery = new Room("Gallery", "A long gallery lined with faded banners.");
 		Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.");
-		Room workshop = new Room("Workshop", "A room filled with tools.");
+
 
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
-		entrance.Connect(NORTH, workshop);
-		archive.Connect(WEST, workshop);
+
+
 
 		Player player = new Player(entrance);
 
