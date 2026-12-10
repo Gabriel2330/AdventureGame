@@ -7,11 +7,11 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | Requirement ID | Status | Evidence (Component, Artifact, Source File) | Notes |
 |---|---|---|---|
 | AGB-FR-001 | VERIFIED | L01 — `Room.Connect`, `RoomTests` y `RoomConnectionTests` aprobadas. M3 recorrió ambas conexiones en los dos sentidos. L02 — `Room.Connect` y pruebas heredadas de topología y conexiones. S1–S3 recorrieron las tres salas. | Tres salas conectadas. |
-| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
-| AGB-FR-003 | PARTIAL | L01 — `Program.Main`, `Player.TryMove` y `PlayerTests` aprobadas. M3 completó el recorrido de ida y vuelta. L02 — `TryMove` y `GO` pasaron la regresión heredada. S3 navegó de Archive a Gallery y de vuelta. | Movimiento por salidas verificadas. Queda el bloqueo por puertas cerradas. |
-| AGB-FR-004 | PARTIAL | L01 — `Player.TryMove` y `PlayerTests` aprobadas. M4 y M5 mostraron el rechazo y conservaron Entrance. L02 — `PlayerTests` verificó salidas ausentes y direcciones rechazadas. S4 y la regresión manual confirmaron que el jugador permanece en Entrance. | Verificadas la salida ausente y la dirección desconocida. Quedan los demás bloqueos del GDD. |
-| AGB-FR-005 |  |  |  |
-| AGB-FR-006 |  |  |  |
+| AGB-FR-002 | PARTIAL | L01 — `Program.ShowRoom`. M1–M3 mostraron las descripciones al entrar y M9 volvió a mostrar Archive con `LOOK`. L02 — `ShowRoom` incluyó los objetos visibles en Entrance, Gallery y Archive en S1–S3. Queda la visibilidad en oscuridad. L03 — `ShowRoom` conservó la vista en Gallery y ocultó descripción, salidas y objetos en Archive (D1, inspección directa). Queda la iluminación activa. | Descripciones y salidas verificadas. Quedan los contenidos visibles del GDD. |
+| AGB-FR-003 | PARTIAL | L01 — `Program.Main`, `Player.TryMove` y `PlayerTests` aprobadas. M3 completó el recorrido de ida y vuelta. L02 — `TryMove` y `GO` pasaron la regresión heredada. S3 navegó de Archive a Gallery y de vuelta. L03 — `TryMove` registró la dirección recíproca en cada movimiento exitoso (E2); D1 verificó el regreso. Quedan las puertas cerradas. | Movimiento por salidas verificadas. Queda el bloqueo por puertas cerradas. |
+| AGB-FR-004 | PARTIAL | L01 — `Player.TryMove` y `PlayerTests` aprobadas. M4 y M5 mostraron el rechazo y conservaron Entrance. L02 — `PlayerTests` verificó salidas ausentes y direcciones rechazadas. S4 y la regresión manual confirmaron que el jugador permanece en Entrance. L03 — Las pruebas de estado y E2 verificaron que el fallo preserva ubicación y retorno. D2 verificó la precedencia del Grue y la regresión iluminada mostró errores normales. Quedan los demás bloqueos. | Verificadas la salida ausente y la dirección desconocida. Quedan los demás bloqueos del GDD. |
+| AGB-FR-005 | PARTIAL | L03 — `Room.IsLit` y `ShowRoom`. D1 ocultó el contenido original. La inspección directa de `ShowRoom` comprobó que el token y el enlace se preservan. Queda la iluminación con lámpara. |  |
+| AGB-FR-006 | PARTIAL | L03 — `ReturnDirection`, la fase de peligro, `GrueCommandTests` y D1–D6 verificaron el peligro por intento, el orden de las fases y las excepciones en oscuridad. Quedan las reglas de lámpara y pérdida de luz. |  |
 | AGB-FR-007 |  |  |  |
 | AGB-FR-008 | VERIFIED | L02 — `Room.Items`, `PlaceItem` y `ShowRoom`. `ItemTests` verificó varias referencias y el rechazo de duplicados. S1 mostró cero objetos en Entrance y dos en Gallery. |  |
 | AGB-FR-009 | VERIFIED | L02 — `Player.TryTake` y `TAKE`. `TakeTests` verificó transferencias y rechazos. S2 retiró los objetos de sus salas de origen. |  |
@@ -29,8 +29,8 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | AGB-FR-021 |  |  |  |
 | AGB-FR-022 |  |  |  |
 | AGB-FR-023 |  |  |  |
-| AGB-FR-024 |  |  |  |
-| AGB-FR-025 |  |  |  |
+| AGB-FR-024 | PARTIAL | L03 — `GrueCommandTests` y D2–D4 verificaron que la derrota termina la sesión antes de ejecutar el comando. Quedan el estado de salud general y las otras causas de derrota. |  |
+| AGB-FR-025 | VERIFIED | L03 — `QUIT` cerró voluntariamente desde Archive en D6. EOF siguió la misma ruta. |  |
 | AGB-RULE-001 | PARTIAL | L02 — La colocación inicial y las pruebas de pertenencia verificaron una ubicación por objeto de muestra. El diseño inicial sigue a cargo del autor del mapa, sin una comprobación global entre salas. |  |
 | AGB-RULE-002 | VERIFIED | L02 — `TryTake` y `TryDrop`. `TakeTests` verificó ausencia en origen e identidad en destino, y S2–S3 mostraron ambos sentidos de la transferencia. |  |
 | AGB-RULE-003 | PARTIAL | L01 — `Player.CurrentRoom`, `RoomTests` y `PlayerTests` aprobadas. M3 y M9 confirmaron la persistencia de las conexiones y de la ubicación. L02 — `TakeTests` y S3 verificaron que Old Coin conservó su ubicación después de salir de Archive y regresar. | Evidencia del estado de Lesson 01. |
@@ -41,7 +41,7 @@ Fuentes del profesor — GDD v1.7.0, Lesson 01 v2.0.1 y Capstone Instructions v1
 | AGB-NFR-003 | PARTIAL | L01 — `Program.NormalizeInput`, `InputTests` aprobadas. M1–M2 y M4–M8 terminaron normalmente. L02 — `InputTests` heredadas y S4–S5 verificaron entradas inválidas y nombres de varias palabras sin distinción de mayúsculas. EOF después de moverse y EOF inmediato cerraron normalmente. | Verificados espacios, mayúsculas, comandos inválidos y fin de entrada para Lesson 01. |
 | AGB-NFR-004 |  |  |  |
 | AGB-NFR-005 |  |  |  |
-| AGB-NFR-006 |  |  |  |
+| AGB-NFR-006 | VERIFIED | L03 — `DescribeGrueEncounter` dio respuestas distintas a GO, TAKE, DROP, LOOK e INVENTORY en D2–D4. Los mensajes no mostraron el contenido oculto ni anunciaron un traslado completado. |  |
 
 ## Evidencia de Lesson 01
 
@@ -109,3 +109,80 @@ Las dos variantes incumplen la regla de una ubicación por objeto. Se restauró 
 - Room coloca, busca y retira referencias existentes. Se verificó el rechazo de colocar dos veces la misma referencia en una sala.
 - `TAKE`, `DROP` e `INVENTORY` admiten varios objetos y los rechazos dejan el estado intacto.
 - Las pruebas verificaron identidad, límites de las colecciones, transferencias y persistencia. El recorrido de consola confirmó que un objeto soltado puede volver a recogerse tras salir de la sala y regresar.
+
+## Evidencia de Lesson 03
+
+Fuente del profesor — Lesson 03 v4.4.2, revisión 2026.11.30.1. La tabla incluye los siete ID individuales de la sección de trazabilidad y AGB-FR-025, que aparece en los requisitos y escenarios de la lección.
+
+En `main` se aprobaron los 32 casos heredados. En `lesson-03`, `dotnet build` terminó con 0 errores y 0 advertencias, y `dotnet test` aprobó 35 casos, con 0 fallos y 0 omitidos.
+
+### Escenarios manuales
+
+| Caso | Entradas y resultado observado |
+|---|---|
+| D1 — Entrada y retirada | `GO EAST`, `GO NORTH`, `GO SOUTH`, `LOOK`. Al entrar en Archive apareció el aviso de oscuridad, sin descripción, salidas ni objetos. El regreso y `LOOK` mostraron Gallery y sus objetos. |
+| D2 — Dirección equivocada o desconocida | En ejecuciones separadas, `GO WEST` y `GO UP` desde Archive dieron narración y derrota, sin el error normal de movimiento. |
+| D3 — Objeto ausente o no portado | En ejecuciones separadas, `TAKE MICROPHONE` y `DROP MICROPHONE` desde Archive dieron narración y derrota, sin mensajes normales de transferencia. También se ejecutaron `TAKE BRASS TOKEN` y, tras recoger Old Coin en Gallery, `DROP OLD COIN`. Ambos fueron interceptados. |
+| D4 — LOOK e INVENTORY | En ejecuciones separadas, cada comando en Archive provocó derrota sin mostrar la descripción ni el inventario. |
+| D5 — Rechazo sintáctico seguro | En Archive, `FLY NORTH`, `GO` y `LOOK EXTRA` dieron sus avisos de sintaxis. `GO SOUTH` regresó a Gallery. |
+| D6 — QUIT y EOF | En ejecuciones separadas desde Archive, ambos cerraron con `You leave the dungeon.` sin encuentro. |
+
+En Entrance iluminada, `GO NORTH` informó salida ausente, `GO UP` informó dirección desconocida, `TAKE MICROPHONE` informó que no estaba en la sala y `DROP MICROPHONE` que no se llevaba. `LOOK` e `INVENTORY` confirmaron ubicación e inventario. En Gallery se recogieron ambos objetos, se mostraron juntos y se soltó Old Coin correctamente.
+
+### E1 — Classify malformed commands and attempted actions
+
+Cada fila se verificó en una ejecución independiente tras entrar en Archive desde Gallery.
+
+| Comando | Sintaxis | Grue | Efecto normal observado |
+|---|---|---|---|
+| `GO SOUTH` | Aceptada | No, retirada real | Regresó a Gallery. |
+| `GO WEST` | Aceptada | Derrota | Sin movimiento ni mensaje de salida ausente. |
+| `GO UP` | Aceptada | Derrota | Sin movimiento ni mensaje de dirección desconocida. |
+| `TAKE BRASS TOKEN` | Aceptada | Derrota | Sin recogida. |
+| `TAKE MICROPHONE` | Aceptada | Derrota | Sin recogida ni aviso de objeto ausente. |
+| `DROP MICROPHONE` | Aceptada | Derrota | Sin depósito ni aviso de objeto no portado. |
+| `INVENTORY EXTRA` | Rechazada | No se evalúa | Aviso de argumentos. Se pudo regresar. |
+| `INVENTORY` | Aceptada | Derrota | Sin mostrar el inventario. |
+| `FLY NORTH` | Rechazada | No se evalúa | Aviso de verbo desconocido. Se pudo regresar. |
+
+### E2 — Trace movement and the actual return direction
+
+Traza directa de `Player.TryMove` en el grafo de tres salas, contrastada con `Movement_RecordsReturnAndRejectsChangesAfterFailure`. El estado inicial fue Entrance y retorno nulo.
+
+| Intento | Éxito | CurrentRoom | ReturnDirection | Cambio |
+|---|---|---|---|---|
+| EAST desde Entrance | Sí | Gallery | WEST | Cambiaron ambos. |
+| NORTH desde Gallery | Sí | Archive | SOUTH | Cambiaron ambos. |
+| WEST desde Archive | No | Archive | SOUTH | Se preservaron ambos. |
+| SOUTH desde Archive | Sí | Gallery | NORTH | Cambiaron ambos. |
+
+El retorno es la dirección recíproca del último movimiento exitoso. El fallo conserva la ubicación y el retorno. En consola, WEST desde Archive se intercepta antes de `TryMove`. SOUTH coincide con la vía de entrada y sí llega a `TryMove`.
+
+### E3 — Diagnose premature mutation and improve narration
+
+Llamar a `TryTake("Brass Token", out _)` antes del peligro retiraría la referencia de Archive y la añadiría al inventario antes de anunciar derrota. La secuencia correcta valida la sintaxis, comprueba el peligro y solo llega al efecto normal cuando el comando es seguro. El `break` del Grue termina el bucle antes de la fase 3.
+
+Propuesta para `LOOK`: «Entrecierras los ojos en la oscuridad. Un gruñido te obliga a quedarte inmóvil». Describe el intento y la reacción sin identificar objetos, salidas ni un movimiento completado.
+
+El ejemplo del profesor para `DROP` afirma que se soltó un objeto, en conflicto con la precedencia del peligro y la integridad narrativa del GDD. Se cambió por un intento de alcanzar una pertenencia. También se ajustó `GO` para que el gruñido detenga el intento antes de afirmar un avance.
+
+#### Inspección de estado
+
+Se ejecutó el `Program.Main` del proyecto con el depurador de C# de VS Code y breakpoints al entrar en la rama del Grue y justo antes de su `break`. Un ejecutable temporal fuera del repositorio suministró los comandos.
+
+| Comando interceptado | Al entrar en la rama | Justo antes del `break` |
+|---|---|---|
+| `TAKE BRASS TOKEN` | Archive, retorno SOUTH. `archive.Items[0] == brassToken` dio `true`. Archive tenía 1 objeto y el inventario 0. | Mismo estado y misma referencia. |
+| `DROP OLD COIN` tras recogerla en Gallery | Archive, retorno SOUTH. Archive tenía solo Brass Token y `player.Inventory[0] == oldCoin` dio `true`. | Mismas referencias y cantidades. |
+| `TAKE MICROPHONE` y `DROP MICROPHONE`, en ejecuciones separadas | Archive, retorno SOUTH. Archive tenía solo el Brass Token original y el inventario estaba vacío. | Mismo estado y misma referencia en ambas ejecuciones. |
+
+Una copia temporal instrumentada, fuera del repositorio, reprodujo ambos casos y comprobó también `TAKE MICROPHONE` y `DROP MICROPHONE`. El estado antes y después fue idéntico en los cuatro casos; la fase 3 no se ejecutó para el comando interceptado.
+
+### Checkpoint de Lesson 03
+
+- Constructores compatibles, iluminación predeterminada y Archive oscuro con sus referencias originales.
+- Una inspección directa de `ShowRoom` devolvió solo el aviso de oscuridad. La referencia original a Brass Token y el enlace sur seguían presentes.
+- Retorno actualizado solo después de un movimiento exitoso, verificado en E2.
+- Validación de sintaxis, peligro centralizado y efectos normales en ese orden, verificados en E1 y D1–D6.
+- Narración contextual y respuesta general de derrota verificadas en D2–D4.
+- Se conservan las 32 pruebas heredadas y se añadieron las 3 pruebas originales de Lesson 03.
