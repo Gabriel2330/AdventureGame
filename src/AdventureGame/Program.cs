@@ -63,11 +63,13 @@ public class Program
 		workshop.PlaceItem(potion);
 
 		Player player = new Player(entrance);
+		HashSet<Room> discovered = new();
 
 		IReadOnlyList<ICommand> commands = new ICommand[]
 		{
 			new GoCommand(),
 			new LookCommand(),
+			new MapCommand(discovered),
 			new TakeCommand(),
 			new DropCommand(),
 			new InventoryCommand(),
@@ -79,12 +81,18 @@ public class Program
 		Console.WriteLine("Adventure Game — Treasure and Victory");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+			$"{INTERACT} <object name>, {INVENTORY}, {MAP}, {QUIT}.");
 
 		Program.ShowRoom(player);
 
 		while (true)
 		{
+			// Remember visible rooms, including a room newly lit by USE LAMP.
+			if (HasLight(player))
+			{
+				discovered.Add(player.CurrentRoom);
+			}
+
 			Console.Write("> ");
 			string normalized = NormalizeInput(Console.ReadLine());
 
@@ -92,7 +100,7 @@ public class Program
 			{
 				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 
@@ -118,7 +126,7 @@ public class Program
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {INVENTORY}, {MAP}, or {QUIT}.");
 				continue;
 			}
 

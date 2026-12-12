@@ -945,3 +945,19 @@ Se depuró el `Program.Main` real en VS Code con un ejecutable temporal externo 
 - `ShowRoom(Player)` conserva un único control de visibilidad, también para el cofre. El orden de juego sigue siendo sintaxis, Grue, ejecución, derrota, posesión de Treasure.
 - TAKE conserva su responsabilidad de transferencia. Program comparte el fin por derrota entre Goblin y Grue y reconoce Victory por la referencia de inventario, sin bandera persistente.
 - Queda verificar el clon público del checkpoint final desde el enlace de entrega.
+
+## Evidencia del bonus MAP
+
+El Capstone pide demostrar y explicar MAP. El GDD v1.7.0 define las reglas aplicables. El bonus no añade un identificador oficial al GDD.
+
+| Requisitos relacionados | Evidencia ejecutable en [MapCommandTests.cs](tests/AdventureGame.Tests/MapCommandTests.cs) | Resultado observado |
+|---|---|---|
+| AGB-FR-001, 003, 004, 014–016 | `MixedCaseMap_TracksMovementAndHidesUnvisitedRooms`, `BothDoors_ReflectOpeningAndBlockedMovement` | El marcador sigue al jugador. Oak Door e Iron Door pasan de X y L a O. |
+| AGB-FR-017, AGB-RULE-003 | `Lever_AddsNorthExitBeforeWorkshopIsExplored` | Aparece la conexión norte tras activar Lever y persiste al regresar. |
+| AGB-FR-005–007, 024, AGB-NFR-002, 003, 006 | `DarkRetreat_DoesNotDiscoverArchiveOrItsDoor`, `Darkness_RejectsArgumentsThenInterruptsValidMap`, `ReactivatedAndDroppedLamp_AllowMapping` | La retirada a oscuras conserva el destino desconocido. MAP EXTRA se rechaza y MAP sin luz causa derrota antes del dibujo. La lámpara activa permite consultar el mapa. |
+| AGB-RULE-001, 003, AGB-FR-020–023 | `RepeatedMap_PreservesPlayerAndWorldReferences`, `MapDuringAdventure_AllowsHealingAndVictory` | Consultas sucesivas conservan posición, regreso, salud, inventario y enlaces. La ruta termina en Victory. |
+| AGB-NFR-001, 004, 005 | [Secuencia de consola](README.MD#map-y-demo-video), [Program.Main](src/AdventureGame/Program.cs), [MapCommand](src/AdventureGame/MapCommand.cs) | Ejecución local de la secuencia hasta `You recovered the Treasure. Victory!` |
+
+Verificación local en `bonus-map` sobre `b20600b`. `dotnet build` produjo 0 errores y 0 advertencias. `dotnet test` aprobó 106 casos (98 originales y 8 nuevos), sin fallos ni omisiones. Para aislar los nuevos usa `dotnet test --filter FullyQualifiedName~MapCommandTests`.
+
+Revisión de la matriz del GDD (36 filas). Se conservan 35 VERIFIED y AGB-NFR-005 PARTIAL. GitHub indica visibilidad pública. Falta clonar la versión final publicada con MAP y repetir los pasos del README desde ese clon.
